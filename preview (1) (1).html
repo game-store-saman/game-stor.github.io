@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GAME STORE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#0a0f1c;
+color:white;
+font-family:'Orbitron','Vazirmatn';
+overflow-x:hidden;
+}
+
+/* COLORS */
+
+:root{
+--blue:#00f0ff;
+--purple:#9d00ff;
+--red:#ff003c;
+--green:#00ff88;
+}
+
+/* HEADER */
+
+header{
+position:fixed;
+width:100%;
+top:0;
+background:rgba(0,0,0,.7);
+backdrop-filter:blur(10px);
+padding:15px;
+z-index:1000;
+border-bottom:1px solid rgba(0,240,255,.3);
+}
+
+.header-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+color:var(--blue);
+font-size:24px;
+text-shadow:0 0 15px var(--blue);
+}
+
+.subtitle{
+font-family:'Vazirmatn';
+font-size:13px;
+color:#ccc;
+margin-top:5px;
+}
+
+.menu-btn{
+font-size:28px;
+cursor:pointer;
+}
+
+nav{
+position:absolute;
+top:100%;
+right:-100%;
+background:#050a14;
+width:220px;
+transition:.4s;
+}
+
+nav a{
+display:block;
+padding:15px;
+color:white;
+text-decoration:none;
+font-family:'Vazirmatn';
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:url("https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400") center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+}
+
+.hero h1{
+font-size:45px;
+color:var(--blue);
+text-shadow:0 0 25px var(--blue);
+animation:glow 2s infinite alternate;
+}
+
+.hero p{
+font-family:'Vazirmatn';
+margin-top:10px;
+}
+
+.hero button{
+margin-top:20px;
+padding:15px 30px;
+border:none;
+background:linear-gradient(45deg,var(--blue),var(--purple),var(--red));
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* TOOLS */
+
+.tools{
+padding:20px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin:5px 0;
+background:#111;
+color:white;
+border:1px solid var(--blue);
+}
+
+/* GAMES */
+
+.games{
+display:grid;
+grid-template-columns:1fr;
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:#111;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 0 20px rgba(0,255,255,.3);
+transition:.3s;
+animation:fadeUp 1s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.card-content{
+padding:15px;
+}
+
+.price{
+color:var(--green);
+}
+
+button{
+padding:10px;
+border:none;
+margin-top:5px;
+cursor:pointer;
+}
+
+/* CART */
+
+.cart{
+position:fixed;
+right:-100%;
+top:0;
+width:300px;
+height:100%;
+background:black;
+padding:20px;
+transition:.5s;
+overflow:auto;
+}
+
+/* ADMIN */
+
+.admin{
+padding:20px;
+background:#111;
+}
+
+/* MODAL */
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.8);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:#111;
+padding:20px;
+width:90%;
+max-width:400px;
+}
+
+/* FOOTER */
+
+.footer{
+background:linear-gradient(180deg,#040814,#000);
+padding:60px 20px;
+font-family:'Vazirmatn';
+}
+
+.footer-container{
+display:grid;
+grid-template-columns:1fr;
+gap:30px;
+}
+
+.footer-logo{
+color:var(--blue);
+font-size:26px;
+}
+
+.footer-col a{
+display:block;
+color:#ccc;
+margin:5px 0;
+text-decoration:none;
+}
+
+.footer-bottom{
+margin-top:20px;
+text-align:center;
+color:#777;
+}
+
+/* ANIMATION */
+
+@keyframes glow{
+from{text-shadow:0 0 10px var(--blue);}
+to{text-shadow:0 0 30px var(--purple);}
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(50px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* DESKTOP */
+
+@media(min-width:768px){
+
+.games{
+grid-template-columns:repeat(4,1fr);
+}
+
+.footer-container{
+grid-template-columns:repeat(4,1fr);
+}
+
+nav{
+position:static;
+display:flex;
+background:none;
+}
+
+.menu-btn{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="header-top">
+
+<div>
+<div class="logo">GAME STORE</div>
+<div class="subtitle">
+ما یک فروشگاه تخصصی گیم هستیم. اگر علاقه به دنیای گیم داری، به شما خوش آمدگویی ویژه می‌گوییم.
+</div>
+</div>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+</div>
+
+<nav id="nav">
+<a href="#">خانه</a>
+<a href="#" onclick="openCart()">سبد خرید</a>
+<a href="#admin">پنل مدیریت</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>GAME STORE</h1>
+
+<p>بهترین فروشگاه بازی</p>
+
+<button onclick="scrollToGames()">مشاهده بازی ها</button>
+
+</section>
+
+<section class="tools">
+
+<input id="search" placeholder="جستجو..." onkeyup="searchGame()">
+
+<select onchange="filterPrice(this.value)">
+<option value="all">همه</option>
+<option value="2000000">زیر 2 میلیون</option>
+<option value="3000000">زیر 3 میلیون</option>
+</select>
+
+</section>
+
+<section class="games" id="games"></section>
+
+<div class="cart" id="cart">
+<h2>سبد خرید</h2>
+<div id="cartItems"></div>
+<button onclick="closeCart()">بستن</button>
+</div>
+
+<section class="admin" id="admin">
+
+<h2>پنل مدیریت</h2>
+
+<input id="name" placeholder="نام بازی">
+<input id="price" placeholder="قیمت">
+<input id="image" placeholder="لینک عکس">
+
+<button onclick="addGame()">افزودن</button>
+
+</section>
+
+<footer class="footer">
+
+<div class="footer-container">
+
+<div class="footer-col">
+
+<div class="footer-logo">GAME STORE</div>
+
+<p>
+فروشگاه تخصصی گیم با بهترین قیمت و پشتیبانی حرفه‌ای
+</p>
+
+</div>
+
+<div class="footer-col">
+
+<h3>لینک ها</h3>
+
+<a href="#">خانه</a>
+<a href="#">فروشگاه</a>
+<a href="#">تماس</a>
+
+</div>
+
+<div class="footer-col">
+
+<h3>تماس</h3>
+
+<p>saman.m.cr7@gmail.com</p>
+
+<p>09909997777</p>
+
+<p>پشتیبانی 24 ساعته</p>
+
+</div>
+
+<div class="footer-col">
+
+<h3>ساعت کاری</h3>
+
+<p>شنبه تا پنجشنبه 9 تا 22</p>
+
+<p>جمعه 12 تا 20</p>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+© 2026 GAME STORE
+
+</div>
+
+</footer>
+
+<div class="modal" id="modal">
+<div class="modal-content" id="modalContent"></div>
+</div>
+
+<script>
+
+let games=[
+
+{
+name:"FIFA 2026",
+price:2500000,
+image:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500"
+},
+
+{
+name:"Call of Duty",
+price:3000000,
+image:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500"
+},
+
+{
+name:"World War Z",
+price:1800000,
+image:"https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=500"
+},
+
+{
+name:"Game Pass",
+price:2000000,
+image:"https://images.unsplash.com/photo-1627856013091-fed6e4e30025?w=500"
+}
+
+];
+
+let cart=[];
+
+function loadGames(){
+
+let container=document.getElementById("games");
+
+container.innerHTML="";
+
+games.forEach((game,i)=>{
+
+container.innerHTML+=`
+
+<div class="card">
+
+<img src="${game.image}">
+
+<div class="card-content">
+
+<h3>${game.name}</h3>
+
+<p class="price">${game.price.toLocaleString()} تومان</p>
+
+<button onclick="addToCart(${i})">خرید</button>
+
+<button onclick="viewGame(${i})">مشاهده</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+function addToCart(i){
+
+cart.push(games[i]);
+
+updateCart();
+
+}
+
+function updateCart(){
+
+let div=document.getElementById("cartItems");
+
+div.innerHTML="";
+
+cart.forEach(g=>{
+
+div.innerHTML+=`<p>${g.name}</p>`;
+
+});
+
+}
+
+function openCart(){
+cart.style.right="0";
+}
+
+function closeCart(){
+cart.style.right="-100%";
+}
+
+function toggleMenu(){
+
+let nav=document.getElementById("nav");
+
+nav.style.right=
+nav.style.right=="0px"?"-100%":"0px";
+
+}
+
+function searchGame(){
+
+let value=search.value.toLowerCase();
+
+document.querySelectorAll(".card").forEach(card=>{
+
+card.style.display=
+card.innerText.toLowerCase().includes(value)
+?"block":"none";
+
+});
+
+}
+
+function filterPrice(price){
+
+document.querySelectorAll(".card").forEach((card,i)=>{
+
+if(price=="all"||games[i].price<=price)
+card.style.display="block";
+else
+card.style.display="none";
+
+});
+
+}
+
+function addGame(){
+
+games.push({
+
+name:name.value,
+price:parseInt(price.value),
+image:image.value
+
+});
+
+loadGames();
+
+}
+
+function viewGame(i){
+
+modal.style.display="flex";
+
+modalContent.innerHTML=`
+
+<h2>${games[i].name}</h2>
+
+<img src="${games[i].image}" width="100%">
+
+<p>${games[i].price.toLocaleString()}</p>
+
+<button onclick="modal.style.display='none'">
+بستن
+</button>
+
+`;
+
+}
+
+function scrollToGames(){
+
+window.scrollTo({
+
+top:600,
+behavior:"smooth"
+
+});
+
+}
+
+loadGames();
+
+</script>
+
+</body>
+</html>
